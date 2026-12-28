@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Habesha Table — Fictional demonstration website for a premium Ethiopian restaurant & café. Explore traditional Ethiopian dishes, demo online ordering via WhatsApp, and table reservation inquiry." />
+  <meta name="keywords" content="Habesha Table, Ethiopian Restaurant, Doro Wat, Beyaynetu, Injera, Jebena Buna, Demo Restaurant Website" />
+  <meta name="author" content="Habesha Table (Demo Concept)" />
+  <title>Habesha Table | Experience the Taste of Ethiopia (Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & BASE STYLES
+       ===================================================================== */
+    :root {
+      --cream: #F9F4EC;
+      --cream-dark: #F0E6D6;
+      --surface: #FFFFFF;
+      --espresso: #2C1A12;
+      --espresso-light: #4A3024;
+      --gold: #C5A059;
+      --gold-dark: #A6823E;
+      --gold-soft: rgba(197, 160, 89, 0.14);
+      --text-main: #2C1A12;
+      --text-muted: #6E584B;
+      --border: #E4D7C5;
+      --success: #2E6F40;
+      --danger: #A63A3A;
+      --shadow-sm: 0 4px 14px rgba(44, 26, 18, 0.06);
+      --shadow-md: 0 12px 32px rgba(44, 26, 18, 0.10);
+      --shadow-lg: 0 24px 60px rgba(44, 26, 18, 0.18);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --nav-height: 76px;
+      --transition: 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      line-height: 1.2;
+      color: var(--espresso);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Ethiopian-inspired woven accent bar */
+    .tibeb-border {
+      height: 5px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--espresso) 0px,
+        var(--espresso) 24px,
+        var(--gold) 24px,
+        var(--gold) 44px,
+        #8C3B2B 44px,
+        #8C3B2B 58px,
+        var(--gold) 58px,
+        var(--gold) 78px
+      );
+    }
+
+    /* =====================================================================
+       2. BUTTONS & BADGES
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--gold);
+      color: var(--espresso);
+      box-shadow: 0 6px 18px rgba(197, 160, 89, 0.3);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--gold-dark);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      background-color: var(--espresso);
+      color: var(--cream);
+    }
+
+    .btn-dark:hover {
+      background-color: var(--espresso-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--gold);
+      color: var(--espresso);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--gold);
+      color: var(--espresso);
+    }
+
+    .btn-outline-light {
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      color: #fff;
+      background: rgba(44, 26, 18, 0.25);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-outline-light:hover {
+      background: #fff;
+      color: var(--espresso);
+    }
+
+    .btn-whatsapp {
+      background-color: #1F8A4C;
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #176E3B;
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    .demo-banner {
+      background-color: var(--espresso);
+      color: var(--cream);
+      text-align: center;
+      font-size: 0.8rem;
+      padding: 0.45rem 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .demo-banner strong {
+      color: var(--gold);
+    }
+
+    /* =====================================================================
+       3. NAVIGATION BAR
+       ===================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      height: var(--nav-height);
+      background: rgba(249, 244, 236, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--espresso);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .brand span.sub {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-top: -2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.65rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--espresso-light);
+      position: relative;
+      padding: 0.25rem 0;
+      transition: var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--espresso);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .cart-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      background: var(--espresso);
+      color: var(--cream);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .cart-btn:hover {
+      background: var(--espresso-light);
+    }
+
+    .cart-badge {
+      background: var(--gold);
+      color: var(--espresso);
+      font-size: 0.74rem;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 0.4rem;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--espresso);
+      transition: var(--transition);
+    }
+
+    /* Mobile drawer */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 26, 18, 0.55);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-menu-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(320px, 85vw);
+      height: 100%;
+      background: var(--cream);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      transform: translateX(100%);
+      transition: var(--transition);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mobile-menu.open .mobile-menu-panel {
+      transform: translateX(0);
+    }
+
+    .mobile-menu-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .mobile-menu-links a {
+      display: block;
+      padding: 0.85rem 0.5rem;
+      font-size: 1.08rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu-links a.active {
+      color: var(--gold-dark);
+    }
+
+    /* =====================================================================
+       4. PAGE ROUTING VIEWS
+       ===================================================================== */
+    main {
+      flex: 1;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-pad {
+      padding: 5rem 0;
+    }
+
+    .section-alt {
+      background-color: var(--cream-dark);
+    }
+
+    /* =====================================================================
+       5. HERO & HOME SECTIONS
+       ===================================================================== */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      overflow: hidden;
+      background-color: var(--espresso);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.52;
+      transform: scale(1.03);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(34, 18, 11, 0.90) 0%,
+        rgba(44, 26, 18, 0.65) 55%,
+        rgba(44, 26, 18, 0.35) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      padding: 4.5rem 0;
+    }
+
+    .hero-content h1 {
+      color: #fff;
+      font-size: clamp(2.6rem, 5.8vw, 4.4rem);
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-content p {
+      font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+      color: rgba(249, 244, 236, 0.9);
+      margin-bottom: 2.2rem;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2.75rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.88rem;
+      color: rgba(249, 244, 236, 0.88);
+    }
+
+    .hero-badges strong {
+      display: block;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+    }
+
+    /* Feature Highlights / Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .dish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .dish-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .dish-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .dish-img-wrap {
+      position: relative;
+      height: 215px;
+      overflow: hidden;
+      background: var(--cream-dark);
+    }
+
+    .dish-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .dish-card:hover .dish-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .dish-cat-tag {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      background: rgba(44, 26, 18, 0.86);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .dish-body {
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .dish-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .dish-title-row h3 {
+      font-size: 1.2rem;
+    }
+
+    .dish-price {
+      font-weight: 700;
+      color: var(--gold-dark);
+      white-space: nowrap;
+      font-size: 0.98rem;
+    }
+
+    .dish-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    /* Special Offers */
+    .offer-card {
+      background: var(--espresso);
+      color: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+    }
+
+    .offer-card h3 {
+      color: var(--gold);
+      font-size: 1.55rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .offer-card p {
+      color: rgba(249, 244, 236, 0.86);
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .offer-pill {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* About Split */
+    .about-img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      height: 440px;
+    }
+
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.75rem 0;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      color: var(--gold-dark);
+    }
+
+    .stat-box span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.8rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stars {
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 0.8rem;
+      font-size: 1.05rem;
+    }
+
+    .testimonial-card p {
+      font-style: italic;
+      color: var(--espresso-light);
+      margin-bottom: 1.2rem;
+    }
+
+    .testimonial-author {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .testimonial-tag {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, #2C1A12 0%, #4A2D1F 100%);
+      color: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 3.5rem 2rem;
+      text-align: center;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+    }
+
+    .cta-banner h2 {
+      color: #fff;
+      font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+      margin-bottom: 0.85rem;
+    }
+
+    .cta-banner p {
+      color: rgba(249, 244, 236, 0.86);
+      max-width: 580px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Page Banner (Sub-pages) */
+    .page-banner {
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 4.25rem 0;
+      text-align: center;
+    }
+
+    .page-banner h1 {
+      color: #fff;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      margin-bottom: 0.7rem;
+    }
+
+    .page-banner p {
+      color: rgba(249, 244, 236, 0.82);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       6. MENU FILTERS
+       ===================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--espresso-light);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--espresso);
+    }
+
+    .filter-btn.active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--gold);
+    }
+
+    /* =====================================================================
+       7. FORMS (RESERVATIONS & CONTACT)
+       ===================================================================== */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--espresso);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--cream);
+      color: var(--espresso);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .field-error {
+      font-size: 0.8rem;
+      color: var(--danger);
+      min-height: 1rem;
+    }
+
+    .notice-box {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      padding: 1rem 1.2rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.9rem;
+      color: var(--espresso-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .confirmation-box {
+      display: none;
+      margin-top: 1.5rem;
+      background: #EDF7F0;
+      border: 1px solid #9AD1A9;
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      color: #1B4D2B;
+    }
+
+    .confirmation-box.show {
+      display: block;
+      animation: fadeUp 0.3s ease;
+    }
+
+    .confirmation-box h4 {
+      color: #1B4D2B;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Map Placeholder */
+    .map-placeholder {
+      background: linear-gradient(135deg, #E8DCCB 0%, #DFCFBA 100%);
+      border: 2px dashed var(--gold-dark);
+      border-radius: var(--radius-md);
+      height: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      color: var(--espresso);
+    }
+
+    /* =====================================================================
+       8. GALLERY & LIGHTBOX
+       ===================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      height: 250px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1rem;
+      background: linear-gradient(to top, rgba(44, 26, 18, 0.88), transparent);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 11, 7, 0.92);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 900px;
+      width: 100%;
+      position: relative;
+      text-align: center;
+    }
+
+    .lightbox-inner img {
+      max-height: 75vh;
+      margin: 0 auto 1rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--gold);
+    }
+
+    .lightbox-inner p {
+      color: var(--cream);
+      font-size: 1.05rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -2.75rem;
+      right: 0;
+      color: #fff;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    /* =====================================================================
+       9. CART DRAWER
+       ===================================================================== */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 26, 18, 0.55);
+      z-index: 1100;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .cart-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(440px, 100vw);
+      height: 100vh;
+      background: var(--cream);
+      z-index: 1150;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: var(--transition);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      padding: 1.35rem 1.5rem;
+      background: var(--espresso);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-header h3 {
+      color: #fff;
+      font-size: 1.35rem;
+    }
+
+    .cart-close {
+      color: var(--cream);
+      font-size: 1.7rem;
+      line-height: 1;
+      padding: 0.2rem 0.4rem;
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 0.9rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .cart-item img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-info h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .cart-item-price {
+      font-size: 0.85rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      color: var(--espresso);
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-btn:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    .remove-item-btn {
+      font-size: 0.78rem;
+      color: var(--danger);
+      text-decoration: underline;
+      margin-left: 0.5rem;
+    }
+
+    .cart-footer {
+      padding: 1.25rem 1.5rem 1.5rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    .cart-disclaimer {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--gold);
+      z-index: 1300;
+      opacity: 0;
+      transition: var(--transition);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Back to top */
+    .back-to-top {
+      position: fixed;
+      right: 1.4rem;
+      bottom: 1.4rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--espresso);
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 800;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background: var(--gold);
+      color: var(--espresso);
+    }
+
+    /* =====================================================================
+       10. FOOTER
+       ===================================================================== */
+    footer {
+      background: var(--espresso);
+      color: rgba(249, 244, 236, 0.86);
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 2.5rem;
+      padding: 4rem 0 3rem;
+    }
+
+    .footer-col h4 {
+      color: var(--gold);
+      font-size: 1.15rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 1.35rem 0;
+      text-align: center;
+      font-size: 0.84rem;
+      color: rgba(249, 244, 236, 0.65);
+    }
+
+    /* =====================================================================
+       11. RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-3, .form-grid, .footer-grid, .about-stats {
+        grid-template-columns: 1fr;
+      }
+      .section-pad {
+        padding: 3.5rem 0;
+      }
+      .hero {
+        min-height: 75vh;
+      }
+      .about-img {
+        height: 300px;
+      }
+      .form-card {
+        padding: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fictional Demo Disclosure Banner -->
+  <div class="demo-banner">
+    <strong>Fictional Demo Website:</strong> Habesha Table is a demonstration concept. Menu prices (ETB), testimonials, and contact details are sample placeholders. No real payment or backend booking is connected.
+  </div>
+  <div class="tibeb-border"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Habesha Table Home">
+        <div class="brand-mark">HT</div>
+        <div>
+          Habesha Table
+          <span class="sub">Ethiopian Kitchen &amp; Café</span>
+        </div>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links" id="desktopNavLinks">
+          <li><a href="#home" data-route="home">Home</a></li>
+          <li><a href="#menu" data-route="menu">Menu</a></li>
+          <li><a href="#about" data-route="about">About Us</a></li>
+          <li><a href="#reservations" data-route="reservations">Reservations</a></li>
+          <li><a href="#gallery" data-route="gallery">Gallery</a></li>
+          <li><a href="#contact" data-route="contact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCartBtn" aria-label="Open Order Cart">
+          <span>Order</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open Mobile Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong class="font-serif" style="font-size:1.3rem;">Habesha Table</strong>
+        <button id="closeMobileMenuBtn" style="font-size:1.7rem;color:var(--espresso);" aria-label="Close Menu">&times;</button>
+      </div>
+      <ul class="mobile-menu-links" id="mobileNavLinks">
+        <li><a href="#home" data-route="home">Home</a></li>
+        <li><a href="#menu" data-route="menu">Digital Menu</a></li>
+        <li><a href="#about" data-route="about">About Us</a></li>
+        <li><a href="#reservations" data-route="reservations">Table Reservations</a></li>
+        <li><a href="#gallery" data-route="gallery">Gallery</a></li>
+        <li><a href="#contact" data-route="contact">Contact Us</a></li>
+      </ul>
+      <a href="#reservations" class="btn btn-primary" style="width:100%;" data-route="reservations">Reserve a Table</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===================================================================
+         PAGE: HOME
+         =================================================================== -->
+    <section id="view-home" class="page-view active">
+      <!-- Hero -->
+      <div class="hero">
+        <img
+          src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=1600&q=80"
+          alt="Traditional Ethiopian dishes served on injera"
+          class="hero-bg"
+        />
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <span class="section-eyebrow" style="color:var(--gold);">Authentic Ethiopian Hospitality</span>
+          <h1>Experience the Taste of Ethiopia.</h1>
+          <p>
+            Gather around the mesob for slow-simmered wats, freshly baked 100% teff injera, and ceremonial Jebena Buna roasted to order in a warm, contemporary café setting.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary" data-route="menu">Explore Our Menu</a>
+            <a href="#reservations" class="btn btn-outline-light" data-route="reservations">Book a Table</a>
+          </div>
+          <div class="hero-badges">
+            <div><strong>100% Teff</strong>Traditional Injera</div>
+            <div><strong>Daily Ceremony</strong>Jebena Buna Coffee</div>
+            <div><strong>Demo Ordering</strong>WhatsApp Inquiry Ready</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Dishes -->
+      <section class="section-pad">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Chef's Selections</span>
+            <h2>Featured Signature Dishes</h2>
+            <p>A curated introduction to our bold spices, house-blended berbere, and timeless Ethiopian comfort classics.</p>
+          </div>
+          <div class="dish-grid" id="featuredDishesGrid"></div>
+          <div style="text-align:center;margin-top:2.5rem;">
+            <a href="#menu" class="btn btn-outline" data-route="menu">View Full Digital Menu</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Preview -->
+      <section class="section-pad section-alt">
+        <div class="container grid-2">
+          <div class="about-img">
+            <img
+              src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1000&q=80"
+              alt="Freshly brewed Ethiopian coffee ceremony"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <span class="section-eyebrow">Our Story</span>
+            <h2 style="font-size:clamp(2rem,3.4vw,2.6rem);margin-bottom:1rem;">Warmth, Spice, and Shared Tables</h2>
+            <p style="color:var(--text-muted);margin-bottom:1rem;">
+              At Habesha Table, dining is never rushed. Every meal celebrates gursha—the tradition of feeding one another from a shared platter—paired with aromatic highland coffee and warm hospitality.
+            </p>
+            <p style="color:var(--text-muted);margin-bottom:1.5rem;">
+              Note: Habesha Table is a fictional demonstration brand built to showcase a complete Ethiopian restaurant and café digital experience.
+            </p>
+            <div class="about-stats">
+              <div class="stat-box"><strong>23+</strong><span>Menu Items</span></div>
+              <div class="stat-box"><strong>6</strong><span>Categories</span></div>
+              <div class="stat-box"><strong>Daily</strong><span>Coffee Roast</span></div>
+            </div>
+            <a href="#about" class="btn btn-dark" data-route="about">Read Our Story</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Dishes -->
+      <section class="section-pad">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Guest Favorites</span>
+            <h2>Most Popular Foods</h2>
+            <p>Dishes our guests come back for again and again—ready to add straight to your demo order.</p>
+          </div>
+          <div class="dish-grid" id="popularDishesGrid"></div>
+        </div>
+      </section>
+
+      <!-- Special Offers -->
+      <section class="section-pad section-alt">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Seasonal Promotions (Demo)</span>
+            <h2>Special Offers &amp; Combos</h2>
+            <p>Sample restaurant promotions designed to highlight family platters, breakfast deals, and afternoon coffee gatherings.</p>
+          </div>
+          <div class="grid-3">
+            <div class="offer-card">
+              <span class="offer-pill">Weekdays 7AM – 11AM</span>
+              <h3>Morning Buna Combo</h3>
+              <p>Enjoy a hearty Chechebsa or Ful Special paired with two cups of freshly roasted Jebena Buna at a special sample bundle price.</p>
+              <strong style="color:#fff;font-size:1.15rem;">Sample Price: 420 ETB</strong>
+            </div>
+            <div class="offer-card">
+              <span class="offer-pill">Fasting Days</span>
+              <h3>Tsom Beyaynetu Feast</h3>
+              <p>A vibrant vegan platter for two with Shiro, Misir Wat, Kik Alicha, Gomen, Azifa, and fresh salad served on extra teff injera.</p>
+              <strong style="color:#fff;font-size:1.15rem;">Sample Price: 1,100 ETB</strong>
+            </div>
+            <div class="offer-card">
+              <span class="offer-pill">Fri – Sun Evenings</span>
+              <h3>Family Mesob Platter</h3>
+              <p>Share Doro Wat, Beef Tibs, Kitfo, and Ayib for up to four guests—complete with a complimentary traditional coffee ceremony.</p>
+              <strong style="color:#fff;font-size:1.15rem;">Sample Price: 3,450 ETB</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials (Demo Content) -->
+      <section class="section-pad">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Demo Content</span>
+            <h2>Customer Testimonials</h2>
+            <p><em>Note: The reviews below are fictional placeholder testimonials created solely for demonstration purposes.</em></p>
+          </div>
+          <div class="grid-3">
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <p>"The Beyaynetu tasted just like home, and the Jebena Buna ceremony brought the whole table together. Beautiful atmosphere!"</p>
+              <div class="testimonial-author">Selamawit T.</div>
+              <div class="testimonial-tag">Demo Review • Sample Guest</div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <p>"Easily the best Kitfo and Doro Wat presentation I have seen in a modern café setting. Ordering via WhatsApp was effortless."</p>
+              <div class="testimonial-author">Dawit B.</div>
+              <div class="testimonial-tag">Demo Review • Sample Guest</div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <p>"Stopped by for Firfir and macchiato on a Sunday morning. Warm staff, spotless space, and unforgettable spices."</p>
+              <div class="testimonial-author">Hanna M.</div>
+              <div class="testimonial-tag">Demo Review • Sample Guest</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reservation CTA -->
+      <section class="section-pad" style="padding-top:1rem;">
+        <div class="container">
+          <div class="cta-banner">
+            <span class="section-eyebrow" style="color:var(--gold);">Reserve Your Seat</span>
+            <h2>Gather Around the Mesob Tonight</h2>
+            <p>Planning a family dinner, business lunch, or weekend coffee ceremony? Submit a reservation inquiry in seconds.</p>
+            <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+              <a href="#reservations" class="btn btn-primary" data-route="reservations">Make a Reservation Inquiry</a>
+              <a href="#menu" class="btn btn-outline-light" data-route="menu">Order Food (Demo)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================================
+         PAGE: DIGITAL MENU
+         =================================================================== -->
+    <section id="view-menu" class="page-view">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow" style="color:var(--gold);">Sample ETB Prices</span>
+          <h1>Digital Food Menu</h1>
+          <p>Browse all 23 fictional Ethiopian dishes, drinks, and coffee offerings. Filter by category and add items to your demo WhatsApp order.</p>
+        </div>
+      </div>
+
+      <section class="section-pad">
+        <div class="container">
+          <div class="notice-box">
+            <strong>Demo Ordering Notice:</strong> All prices are sample figures in Ethiopian Birr (ETB). Clicking "Add to Order" updates your client-side cart where you can prepare a WhatsApp inquiry message. No real payment or delivery backend is connected.
+          </div>
+
+          <div class="filter-bar" id="menuFilters" role="tablist" aria-label="Menu Categories">
+            <button class="filter-btn active" data-category="All">All Dishes</button>
+            <button class="filter-btn" data-category="Ethiopian Traditional Food">Traditional Food</button>
+            <button class="filter-btn" data-category="Breakfast">Breakfast</button>
+            <button class="filter-btn" data-category="Lunch">Lunch</button>
+            <button class="filter-btn" data-category="Dinner">Dinner</button>
+            <button class="filter-btn" data-category="Drinks">Drinks</button>
+            <button class="filter-btn" data-category="Coffee and Desserts">Coffee &amp; Desserts</button>
+          </div>
+
+          <div class="dish-grid" id="fullMenuGrid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================================
+         PAGE: ABOUT US
+         =================================================================== -->
+    <section id="view-about" class="page-view">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow" style="color:var(--gold);">Heritage &amp; Craft</span>
+          <h1>About Habesha Table</h1>
+          <p>A modern Ethiopian dining concept rooted in centuries-old culinary tradition, community warmth, and highland coffee culture.</p>
+        </div>
+      </div>
+
+      <section class="section-pad">
+        <div class="container grid-2">
+          <div class="about-img">
+            <img
+              src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80"
+              alt="Freshly grilled Ethiopian meat dish"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <span class="section-eyebrow">Our Philosophy</span>
+            <h2 style="font-size:2.2rem;margin-bottom:1rem;">Celebrating Every Spice &amp; Story</h2>
+            <p style="color:var(--text-muted);margin-bottom:1rem;">
+              Every dish at Habesha Table begins with authentic pantry foundations: sun-dried berbere, fragrant korerima, mitmita, and clarified spiced butter (niter kibbeh). We pair time-honored recipes with calm, warm interiors designed for today's diners.
+            </p>
+            <p style="color:var(--text-muted);margin-bottom:1rem;">
+              Whether you are visiting for morning Chechebsa, a vibrant fasting Beyaynetu lunch, or a slow evening Jebena Buna ceremony, our table is set to make every guest feel at home.
+            </p>
+            <div class="notice-box" style="margin-top:1.5rem;">
+              <strong>Demonstration Project:</strong> Habesha Table is a fictional restaurant brand created as a web development portfolio demo.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad section-alt">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">What Makes Us Special</span>
+            <h2>Our Three Pillars</h2>
+          </div>
+          <div class="grid-3">
+            <div class="testimonial-card">
+              <h3 style="margin-bottom:0.6rem;">100% Pure Ingredients</h3>
+              <p style="font-style:normal;margin:0;">Fresh highland teff, organic spices, and carefully sourced produce prepared daily from scratch.</p>
+            </div>
+            <div class="testimonial-card">
+              <h3 style="margin-bottom:0.6rem;">Authentic Coffee Ritual</h3>
+              <p style="font-style:normal;margin:0;">Green beans washed, pan-roasted over glowing embers, and poured from a traditional clay jebena.</p>
+            </div>
+            <div class="testimonial-card">
+              <h3 style="margin-bottom:0.6rem;">Warm Hospitality</h3>
+              <p style="font-style:normal;margin:0;">A welcoming space where friends, families, and travelers share stories over generous platters.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================================
+         PAGE: RESERVATIONS
+         =================================================================== -->
+    <section id="view-reservations" class="page-view">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow" style="color:var(--gold);">Plan Your Visit</span>
+          <h1>Table Reservations</h1>
+          <p>Request a table for lunch, dinner, or a traditional coffee ceremony. Instant client-side validation included.</p>
+        </div>
+      </div>
+
+      <section class="section-pad">
+        <div class="container" style="max-width:780px;">
+          <div class="form-card">
+            <div class="notice-box">
+              <strong>Important Demo Notice:</strong> Submitting this form validates your details and displays a simulated inquiry receipt. Because no live reservation backend is connected, your table is <strong>not actually booked or confirmed</strong>.
+            </div>
+
+            <form id="reservationForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="resName">Customer Name *</label>
+                  <input type="text" id="resName" class="form-control" placeholder="e.g., Abebe Kebede" />
+                  <span class="field-error" id="errResName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="resPhone">Phone Number *</label>
+                  <input type="tel" id="resPhone" class="form-control" placeholder="e.g., +251 9XX XXX XXX" />
+                  <span class="field-error" id="errResPhone"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="resDate">Preferred Date *</label>
+                  <input type="date" id="resDate" class="form-control" />
+                  <span class="field-error" id="errResDate"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="resTime">Preferred Time *</label>
+                  <input type="time" id="resTime" class="form-control" />
+                  <span class="field-error" id="errResTime"></span>
+                </div>
+
+                <div class="form-group full">
+                  <label for="resGuests">Number of Guests *</label>
+                  <select id="resGuests" class="form-control">
+                    <option value="">Select guests...</option>
+                    <option value="1 Guest">1 Guest</option>
+                    <option value="2 Guests">2 Guests</option>
+                    <option value="3 Guests">3 Guests</option>
+                    <option value="4 Guests">4 Guests</option>
+                    <option value="5-6 Guests">5–6 Guests</option>
+                    <option value="7-10 Guests">7–10 Guests (Group Table)</option>
+                  </select>
+                  <span class="field-error" id="errResGuests"></span>
+                </div>
+
+                <div class="form-group full">
+                  <label for="resNotes">Special Requests (Optional)</label>
+                  <textarea id="resNotes" class="form-control" placeholder="Fasting menu preferences, birthday celebration, coffee ceremony, high chair..."></textarea>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">
+                Submit Reservation Inquiry (Demo)
+              </button>
+            </form>
+
+            <div class="confirmation-box" id="reservationConfirmation">
+              <h4>Demo Reservation Inquiry Received</h4>
+              <p id="reservationSummaryText"></p>
+              <p style="margin-top:0.65rem;font-size:0.86rem;">
+                <em>Reminder: This is a frontend demonstration only. No real booking has been saved to a restaurant server or database.</em>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================================
+         PAGE: GALLERY
+         =================================================================== -->
+    <section id="view-gallery" class="page-view">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow" style="color:var(--gold);">Visual Feast</span>
+          <h1>Restaurant Gallery</h1>
+          <p>Click any photo to view it full-screen. Showcasing Ethiopian culinary warmth and café ambiance.</p>
+        </div>
+      </div>
+
+      <section class="section-pad">
+        <div class="container">
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================================
+         PAGE: CONTACT US
+         =================================================================== -->
+    <section id="view-contact" class="page-view">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow" style="color:var(--gold);">Get In Touch</span>
+          <h1>Contact Us</h1>
+          <p>Placeholder contact details, opening hours, Google Maps slot, and demo inquiry form.</p>
+        </div>
+      </div>
+
+      <section class="section-pad">
+        <div class="container grid-2" style="align-items:start;">
+          <!-- Contact Info & Map Placeholder -->
+          <div>
+            <div class="form-card" style="margin-bottom:1.75rem;">
+              <h3 style="margin-bottom:1rem;">Demo Contact Information</h3>
+              <p style="margin-bottom:0.6rem;"><strong>Address:</strong> [Placeholder Street Name, Addis Ababa — Demo Only]</p>
+              <p style="margin-bottom:0.6rem;"><strong>Phone:</strong> [+251 00 000 0000 — Placeholder]</p>
+              <p style="margin-bottom:1.25rem;"><strong>Email:</strong> [hello@habeshatable.example — Demo]</p>
+
+              <h4 style="margin-bottom:0.5rem;color:var(--gold-dark);">Opening Hours (Sample)</h4>
+              <ul style="list-style:none;color:var(--text-muted);font-size:0.95rem;">
+                <li>Monday – Thursday: 7:30 AM – 10:00 PM</li>
+                <li>Friday – Saturday: 7:30 AM – 11:00 PM</li>
+                <li>Sunday: 8:30 AM – 10:00 PM</li>
+              </ul>
+
+              <a
+                href="https://wa.me/251000000000?text=Hello%20Habesha%20Table%20(Demo%20Inquiry)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp"
+                style="margin-top:1.5rem;"
+              >
+                Message Demo WhatsApp (Placeholder)
+              </a>
+            </div>
+
+            <div class="map-placeholder">
+              <div style="font-size:2.2rem;margin-bottom:0.5rem;">📍</div>
+              <h4 style="margin-bottom:0.4rem;">Google Maps Embed Placeholder</h4>
+              <p style="font-size:0.88rem;max-width:380px;">
+                Replace this container with your live Google Maps iframe once the real restaurant address is confirmed.
+              </p>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="form-card">
+            <h3 style="margin-bottom:0.5rem;">Send Us a Message</h3>
+            <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:1.5rem;">
+              Questions about catering, private coffee ceremonies, or events? (Demo form — no backend connected).
+            </p>
+            <form id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="cntName">Your Name *</label>
+                <input type="text" id="cntName" class="form-control" placeholder="Full name" />
+                <span class="field-error" id="errCntName"></span>
+              </div>
+              <div class="form-group">
+                <label for="cntEmail">Email or Phone *</label>
+                <input type="text" id="cntEmail" class="form-control" placeholder="you@example.com or phone" />
+                <span class="field-error" id="errCntEmail"></span>
+              </div>
+              <div class="form-group">
+                <label for="cntMessage">Message *</label>
+                <textarea id="cntMessage" class="form-control" placeholder="How can we help you?"></textarea>
+                <span class="field-error" id="errCntMessage"></span>
+              </div>
+              <button type="submit" class="btn btn-dark" style="width:100%;">Send Message (Demo)</button>
+            </form>
+
+            <div class="confirmation-box" id="contactConfirmation">
+              <h4>Demo Message Validated</h4>
+              <p>Thank you! In a live deployment, your message would be delivered to the restaurant team.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Order Cart">
+    <div class="cart-header">
+      <h3>Your Demo Order</h3>
+      <button class="cart-close" id="closeCartBtn" aria-label="Close Cart">&times;</button>
+    </div>
+
+    <div class="cart-body" id="cartItemsContainer"></div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total (ETB)</span>
+        <span id="cartTotal">0 ETB</span>
+      </div>
+
+      <div class="form-group" style="margin-bottom:0.65rem;">
+        <input type="text" id="orderCustName" class="form-control" placeholder="Your Name *" style="padding:0.6rem 0.85rem;font-size:0.9rem;" />
+      </div>
+      <div class="form-group" style="margin-bottom:0.85rem;">
+        <input type="tel" id="orderCustPhone" class="form-control" placeholder="Phone Number *" style="padding:0.6rem 0.85rem;font-size:0.9rem;" />
+      </div>
+
+      <button class="btn btn-whatsapp" id="submitWhatsappBtn">
+        Submit Order Inquiry via WhatsApp
+      </button>
+      <p class="cart-disclaimer">
+        Demo Only: Actual payment processing and delivery dispatch are not included. This button opens a pre-filled WhatsApp message using a placeholder number.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Gallery Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTopBtn" aria-label="Back to top">&uarr;</button>
+
+  <!-- Footer -->
+  <footer>
+    <div class="tibeb-border"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="font-serif" style="font-size:1.5rem;">Habesha Table</h4>
+          <p style="font-size:0.92rem;color:rgba(249,244,236,0.75);max-width:300px;">
+            A fictional demonstration website celebrating Ethiopian culinary artistry, warm coffee traditions, and effortless digital hospitality.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#home" data-route="home">Home</a></li>
+            <li><a href="#menu" data-route="menu">Digital Menu</a></li>
+            <li><a href="#about" data-route="about">About Us</a></li>
+            <li><a href="#gallery" data-route="gallery">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guest Services</h4>
+          <ul>
+            <li><a href="#reservations" data-route="reservations">Table Reservations</a></li>
+            <li><a href="#contact" data-route="contact">Contact Us</a></li>
+            <li><a href="#menu" data-route="menu">Demo WhatsApp Ordering</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact (Placeholder)</h4>
+          <ul style="font-size:0.9rem;color:rgba(249,244,236,0.78);">
+            <li>📍 Placeholder Address, Demo City</li>
+            <li>📞 +251 00 000 0000 (Demo)</li>
+            <li>🕒 Daily: 7:30 AM – 10:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; <span id="currentYear"></span> Habesha Table — Fictional Restaurant Demo Website. All prices, reviews, and contact details are placeholders.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Placeholder WhatsApp number (replace with real number before live launch)
+      const DEMO_WHATSAPP_NUMBER = '251000000000';
+
+      // Complete 23-item Ethiopian Menu Dataset (Sample Prices in ETB)
+      const MENU_ITEMS = [
+        // Ethiopian Traditional Food
+        { id: 1, name: 'Doro Wat', category: 'Ethiopian Traditional Food', price: 850, featured: true, popular: true, desc: 'Slow-simmered chicken stew in rich berbere sauce, served with a spiced boiled egg, ayib cheese, and teff injera.', img: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=700&q=80' },
+        { id: 2, name: 'Beyaynetu (Veggie Combo)', category: 'Ethiopian Traditional Food', price: 620, featured: true, popular: true, desc: 'Colorful fasting platter featuring misir wat, shiro, kik alicha, gomen, beetroot, and fresh salad on injera.', img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80' },
+        { id: 3, name: 'Kitfo', category: 'Ethiopian Traditional Food', price: 920, featured: true, popular: true, desc: 'Finely minced prime beef seasoned with warm niter kibbeh and mitmita, paired with ayib and kocho.', img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80' },
+        { id: 4, name: 'Shiro Tegabino', category: 'Ethiopian Traditional Food', price: 480, featured: false, popular: true, desc: 'Silky roasted chickpea stew bubbled in a clay pot with garlic, ginger, and aromatic herbs.', img: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=700&q=80' },
+        { id: 5, name: 'Yetsom Firfir', category: 'Ethiopian Traditional Food', price: 420, featured: false, popular: false, desc: 'Shredded injera tossed in a zesty tomato, onion, and berbere reduction with green chili.', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80' },
+
+        // Breakfast
+        { id: 6, name: 'Chechebsa (Kita Firfir)', category: 'Breakfast', price: 340, featured: false, popular: false, desc: 'Warm torn flatbread sautéed in spiced butter and berbere, drizzled with golden highland honey.', img: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=80' },
+        { id: 7, name: 'Ful Special', category: 'Breakfast', price: 320, featured: false, popular: false, desc: 'Simmered fava beans topped with fresh tomatoes, onions, jalapeños, feta, olive oil, and crusty bread.', img: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=700&q=80' },
+        { id: 8, name: 'Quanta Firfir', category: 'Breakfast', price: 490, featured: false, popular: false, desc: 'Savory dried beef simmered in berbere sauce and folded into soft strips of teff injera.', img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=80' },
+        { id: 9, name: 'Habesha Enkulal Firfir', category: 'Breakfast', price: 290, featured: false, popular: false, desc: 'Scrambled eggs cooked with caramelized onions, tomatoes, green pepper, and a touch of spiced butter.', img: 'https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=700&q=80' },
+
+        // Lunch
+        { id: 10, name: 'Shekla Tibs', category: 'Lunch', price: 780, featured: false, popular: true, desc: 'Sizzling cubes of beef sautéed with rosemary, garlic, and jalapeño served on a heated clay pan.', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80' },
+        { id: 11, name: 'Misir Wat Lunch Plate', category: 'Lunch', price: 450, featured: false, popular: false, desc: 'Hearty red lentils simmered slowly with berbere, served alongside gomen and fresh injera.', img: 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=700&q=80' },
+        { id: 12, name: 'Awaze Tibs', category: 'Lunch', price: 790, featured: false, popular: false, desc: 'Tender beef strips glazed in house-made awaze chili paste, shallots, and fresh herbs.', img: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=700&q=80' },
+        { id: 13, name: 'Bozana Shiro', category: 'Lunch', price: 610, featured: false, popular: false, desc: 'Rich chickpea shiro stew elevated with tender morsels of spiced beef.', img: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80' },
+
+        // Dinner
+        { id: 14, name: 'Gored Gored', category: 'Dinner', price: 940, featured: false, popular: false, desc: 'Cubed lean beef warmed in niter kibbeh and awaze, served with mitmita and injera.', img: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=700&q=80' },
+        { id: 15, name: 'Derek Tibs', category: 'Dinner', price: 880, featured: false, popular: false, desc: 'Crispy pan-seared beef cubes tossed with fragrant rosemary, garlic, and fiery green chili.', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80' },
+        { id: 16, name: 'Habesha Special Platter (For 2)', category: 'Dinner', price: 1650, featured: false, popular: true, desc: 'Generous evening platter combining Doro Wat, Beef Tibs, Shiro, and crisp seasonal salad.', img: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=700&q=80' },
+        { id: 17, name: 'Key Wat & Alicha Duo', category: 'Dinner', price: 760, featured: false, popular: false, desc: 'Classic pairing of spicy red beef stew and mild turmeric lamb stew on a warm platter.', img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80' },
+
+        // Drinks
+        { id: 18, name: 'Traditional Tej (Honey Wine)', category: 'Drinks', price: 290, featured: false, popular: false, desc: 'Sweet, golden Ethiopian honey wine brewed with gesho leaves, served in a classic berele flask.', img: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=700&q=80' },
+        { id: 19, name: 'Fresh Mango Spris Juice', category: 'Drinks', price: 240, featured: false, popular: false, desc: 'Layered fresh mango, avocado, and papaya juice served chilled with a slice of lime.', img: 'https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=700&q=80' },
+        { id: 20, name: 'Spiced Ethiopian Tea (Shai)', category: 'Drinks', price: 110, featured: false, popular: false, desc: 'Aromatic black tea steeped gently with cinnamon, cloves, and cardamom pods.', img: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80' },
+
+        // Coffee and Desserts
+        { id: 21, name: 'Jebena Buna (Coffee Ceremony)', category: 'Coffee and Desserts', price: 180, featured: false, popular: false, desc: 'Freshly roasted single-origin Ethiopian coffee brewed in a clay jebena, served with roasted barley (kolo).', img: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=80' },
+        { id: 22, name: 'Spiced Honey Cake', category: 'Coffee and Desserts', price: 260, featured: false, popular: false, desc: 'Moist layered cake sweetened with highland honey and lightly spiced with nutmeg and cinnamon.', img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80' },
+        { id: 23, name: 'Habesha Macchiato', category: 'Coffee and Desserts', price: 150, featured: false, popular: false, desc: 'Bold Ethiopian espresso crowned with velvety steamed milk foam in a classic glass.', img: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=700&q=80' }
+      ];
+
+      const GALLERY_ITEMS = [
+        { caption: 'Traditional Platter Served on Injera', img: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=900&q=80' },
+        { caption: 'Daily Jebena Buna Coffee Ceremony', img: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80' },
+        { caption: 'Vibrant Fasting Beyaynetu Colors', img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80' },
+        { caption: 'Sizzling Tibs & Fresh Herbs', img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80' },
+        { caption: 'Fresh Layered Spris Juice', img: 'https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=900&q=80' },
+        { caption: 'Warm Spiced Honey Cake', img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80' }
+      ];
+
+      // Cart state (in-memory + localStorage safe fallback)
+      let cart = [];
+      try {
+        const saved = localStorage.getItem('habesha_demo_cart');
+        if (saved) cart = JSON.parse(saved);
+      } catch (e) {
+        cart = [];
+      }
+
+      const saveCart = () => {
+        try { localStorage.setItem('habesha_demo_cart', JSON.stringify(cart)); } catch (e) {}
+      };
+
+      const formatETB = (num) => num.toLocaleString('en-US') + ' ETB';
+
+      // Toast helper
+      const toastEl = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
+      }
+
+      // Render Dish Card HTML
+      function createDishCard(item) {
+        return `
+          <article class="dish-card">
+            <div class="dish-img-wrap">
+              <img src="${item.img}" alt="${item.name}" loading="lazy" />
+              <span class="dish-cat-tag">${item.category}</span>
+            </div>
+            <div class="dish-body">
+              <div class="dish-title-row">
+                <h3>${item.name}</h3>
+                <span class="dish-price">${formatETB(item.price)}</span>
+              </div>
+              <p class="dish-desc">${item.desc}</p>
+              <button class="btn btn-dark btn-sm" style="width:100%;" data-add-id="${item.id}">
+                + Add to Order
+              </button>
+            </div>
+          </article>
+        `;
+      }
+
+      // Populate Home & Menu sections
+      document.getElementById('featuredDishesGrid').innerHTML = MENU_ITEMS.filter(i => i.featured).map(createDishCard).join('');
+      document.getElementById('popularDishesGrid').innerHTML = MENU_ITEMS.filter(i => i.popular).slice(0, 3).map(createDishCard).join('');
+
+      function renderMenu(category = 'All') {
+        const list = category === 'All' ? MENU_ITEMS : MENU_ITEMS.filter(i => i.category === category);
+        document.getElementById('fullMenuGrid').innerHTML = list.map(createDishCard).join('');
+      }
+      renderMenu('All');
+
+      // Populate Gallery
+      document.getElementById('galleryGrid').innerHTML = GALLERY_ITEMS.map((g, idx) => `
+        <div class="gallery-item" data-gallery-idx="${idx}" role="button" tabindex="0" aria-label="View ${g.caption}">
+          <img src="${g.img}" alt="${g.caption}" loading="lazy" />
+          <div class="gallery-caption">${g.caption}</div>
+        </div>
+      `).join('');
+
+      // Menu Category Filters
+      document.getElementById('menuFilters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderMenu(btn.dataset.category);
+      });
+
+      // Global Add-to-Order listener
+      document.addEventListener('click', (e) => {
+        const addBtn = e.target.closest('[data-add-id]');
+        if (!addBtn) return;
+        const id = Number(addBtn.dataset.addId);
+        const item = MENU_ITEMS.find(m => m.id === id);
+        if (!item) return;
+
+        const existing = cart.find(c => c.id === id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ id: item.id, name: item.name, price: item.price, img: item.img, qty: 1 });
+        }
+        saveCart();
+        updateCartUI();
+        showToast(`${item.name} added to demo order`);
+      });
+
+      // Cart UI & Controls
+      const cartDrawer = document.getElementById('cartDrawer');
+      const cartOverlay = document.getElementById('cartOverlay');
+      const cartCountEl = document.getElementById('cartCount');
+      const cartItemsEl = document.getElementById('cartItemsContainer');
+      const cartTotalEl = document.getElementById('cartTotal');
+
+      function openCart() {
+        cartDrawer.classList.add('open');
+        cartOverlay.classList.add('open');
+      }
+
+      function closeCart() {
+        cartDrawer.classList.remove('open');
+        cartOverlay.classList.remove('open');
+      }
+
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      cartOverlay.addEventListener('click', closeCart);
+
+      function updateCartUI() {
+        const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+        const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+        cartCountEl.textContent = totalQty;
+        cartTotalEl.textContent = formatETB(totalPrice);
+
+        if (cart.length === 0) {
+          cartItemsEl.innerHTML = `
+            <div class="cart-empty">
+              <p style="font-size:2rem;margin-bottom:0.5rem;">🍽️</p>
+              <strong>Your cart is empty</strong>
+              <p style="font-size:0.88rem;margin-top:0.35rem;">Explore our digital menu and add delicious Ethiopian dishes to get started.</p>
+            </div>
+          `;
+          return;
+        }
+
+        cartItemsEl.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <img src="${item.img}" alt="${item.name}" />
+            <div class="cart-item-info">
+              <h4>${item.name}</h4>
+              <div class="cart-item-price">${formatETB(item.price)} each</div>
+              <div class="qty-controls">
+                <button class="qty-btn" data-qty-id="${item.id}" data-delta="-1" aria-label="Decrease quantity">-</button>
+                <span style="font-weight:600;min-width:20px;text-align:center;">${item.qty}</span>
+                <button class="qty-btn" data-qty-id="${item.id}" data-delta="1" aria-label="Increase quantity">+</button>
+                <button class="remove-item-btn" data-remove-id="${item.id}">Remove</button>
+              </div>
+            </div>
+            <div style="font-weight:700;font-size:0.9rem;">${formatETB(item.price * item.qty)}</div>
+          </div>
+        `).join('');
+      }
+
+      cartItemsEl.addEventListener('click', (e) => {
+        const qtyBtn = e.target.closest('[data-qty-id]');
+        if (qtyBtn) {
+          const id = Number(qtyBtn.dataset.qtyId);
+          const delta = Number(qtyBtn.dataset.delta);
+          const item = cart.find(c => c.id === id);
+          if (item) {
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+            saveCart();
+            updateCartUI();
+          }
+          return;
+        }
+        const remBtn = e.target.closest('[data-remove-id]');
+        if (remBtn) {
+          const id = Number(remBtn.dataset.removeId);
+          cart = cart.filter(c => c.id !== id);
+          saveCart();
+          updateCartUI();
+        }
+      });
+
+      // WhatsApp Order Submission
+      document.getElementById('submitWhatsappBtn').addEventListener('click', () => {
+        if (cart.length === 0) {
+          showToast('Please add at least one dish first.');
+          return;
+        }
+        const name = document.getElementById('orderCustName').value.trim();
+        const phone = document.getElementById('orderCustPhone').value.trim();
+        if (!name || !phone) {
+          showToast('Please enter your name and phone number.');
+          return;
+        }
+        const lines = cart.map(i => `• ${i.qty}x ${i.name} (${formatETB(i.price * i.qty)})`).join('
+');
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const message =
+          `Hello Habesha Table! I would like to place an order inquiry (DEMO):
+
+` +
+          `${lines}
+
+` +
+          `Total: ${formatETB(total)}
+` +
+          `Name: ${name}
+` +
+          `Phone: ${phone}
+
+` +
+          `(Sent from Habesha Table Demo Website — no real payment connected.)`;
+        const waUrl = `https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        showToast('Opening WhatsApp order inquiry...');
+      });
+
+      updateCartUI();
+
+      // Hash-based SPA Routing
+      const routes = ['home', 'menu', 'about', 'reservations', 'gallery', 'contact'];
+      function navigateTo(route) {
+        const target = routes.includes(route) ? route : 'home';
+        document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
+        document.getElementById(`view-${target}`).classList.add('active');
+
+        document.querySelectorAll('[data-route]').forEach(link => {
+          link.classList.toggle('active', link.dataset.route === target);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        closeMobileMenu();
+      }
+
+      window.addEventListener('hashchange', () => {
+        const route = window.location.hash.replace('#', '') || 'home';
+        navigateTo(route);
+      });
+
+      const initialRoute = window.location.hash.replace('#', '') || 'home';
+      navigateTo(initialRoute);
+
+      // Mobile Navigation Drawer
+      const mobileMenu = document.getElementById('mobileMenu');
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      function openMobileMenu() {
+        mobileMenu.classList.add('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'true');
+      }
+      function closeMobileMenu() {
+        mobileMenu.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+      }
+      hamburgerBtn.addEventListener('click', openMobileMenu);
+      document.getElementById('closeMobileMenuBtn').addEventListener('click', closeMobileMenu);
+      mobileMenu.addEventListener('click', (e) => {
+        if (e.target === mobileMenu) closeMobileMenu();
+      });
+
+      // Reservation Form Validation (Demo Mode)
+      document.getElementById('reservationForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fields = [
+          { id: 'resName', err: 'errResName', msg: 'Please enter your name.' },
+          { id: 'resPhone', err: 'errResPhone', msg: 'Please enter a valid phone number.' },
+          { id: 'resDate', err: 'errResDate', msg: 'Please select a preferred date.' },
+          { id: 'resTime', err: 'errResTime', msg: 'Please select a preferred time.' },
+          { id: 'resGuests', err: 'errResGuests', msg: 'Please choose the number of guests.' }
+        ];
+        let valid = true;
+        fields.forEach(f => {
+          const val = document.getElementById(f.id).value.trim();
+          const errEl = document.getElementById(f.err);
+          if (!val) {
+            errEl.textContent = f.msg;
+            valid = false;
+          } else {
+            errEl.textContent = '';
+          }
+        });
+        if (!valid) return;
+
+        const name = document.getElementById('resName').value.trim();
+        const date = document.getElementById('resDate').value;
+        const time = document.getElementById('resTime').value;
+        const guests = document.getElementById('resGuests').value;
+
+        document.getElementById('reservationSummaryText').textContent =
+          `Thank you, ${name}. Your demo inquiry for ${guests} on ${date} at ${time} passed validation.`;
+        document.getElementById('reservationConfirmation').classList.add('show');
+        e.target.reset();
+        showToast('Demo reservation inquiry validated.');
+      });
+
+      // Contact Form Validation (Demo Mode)
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+        const checks = [
+          { id: 'cntName', err: 'errCntName', msg: 'Please enter your name.' },
+          { id: 'cntEmail', err: 'errCntEmail', msg: 'Please provide an email or phone.' },
+          { id: 'cntMessage', err: 'errCntMessage', msg: 'Please enter a brief message.' }
+        ];
+        checks.forEach(c => {
+          const val = document.getElementById(c.id).value.trim();
+          const el = document.getElementById(c.err);
+          if (!val) { el.textContent = c.msg; valid = false; } else { el.textContent = ''; }
+        });
+        if (!valid) return;
+        document.getElementById('contactConfirmation').classList.add('show');
+        e.target.reset();
+        showToast('Demo message validated.');
+      });
+
+      // Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+
+      document.getElementById('galleryGrid').addEventListener('click', (e) => {
+        const item = e.target.closest('.gallery-item');
+        if (!item) return;
+        const data = GALLERY_ITEMS[Number(item.dataset.galleryIdx)];
+        if (!data) return;
+        lightboxImg.src = data.img;
+        lightboxImg.alt = data.caption;
+        lightboxCaption.textContent = data.caption;
+        lightbox.classList.add('open');
+      });
+
+      document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.classList.remove('open');
+      });
+
+      // Back to top button
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      window.addEventListener('scroll', () => {
+        backToTopBtn.classList.toggle('show', window.scrollY > 380);
+      });
+      backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Footer year
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
