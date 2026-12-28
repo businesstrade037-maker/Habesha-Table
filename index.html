@@ -1315,7 +1315,7 @@
   <!-- Navigation Bar -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="brand" aria-label="Habesha Table Home">
+      <a href="#home" class="brand" aria-label="Habesha Table Home" data-route="home">
         <div class="brand-mark">HT</div>
         <div>
           Habesha Table
@@ -1335,11 +1335,11 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="cart-btn" id="openCartBtn" aria-label="Open Order Cart">
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Open Order Cart">
           <span>Order</span>
           <span class="cart-badge" id="cartCount">0</span>
         </button>
-        <button class="hamburger" id="hamburgerBtn" aria-label="Open Mobile Menu" aria-expanded="false">
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Open Mobile Menu" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -1353,7 +1353,7 @@
     <div class="mobile-menu-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <strong class="font-serif" style="font-size:1.3rem;">Habesha Table</strong>
-        <button id="closeMobileMenuBtn" style="font-size:1.7rem;color:var(--espresso);" aria-label="Close Menu">&times;</button>
+        <button type="button" id="closeMobileMenuBtn" style="font-size:1.7rem;color:var(--espresso);" aria-label="Close Menu">&times;</button>
       </div>
       <ul class="mobile-menu-links" id="mobileNavLinks">
         <li><a href="#home" data-route="home">Home</a></li>
@@ -1544,20 +1544,20 @@
         </div>
       </div>
 
-      <section class="section-pad">
+      <section class="section-pad" id="menuSectionAnchor">
         <div class="container">
           <div class="notice-box">
             <strong>Demo Ordering Notice:</strong> All prices are sample figures in Ethiopian Birr (ETB). Clicking "Add to Order" updates your client-side cart where you can prepare a WhatsApp inquiry message. No real payment or delivery backend is connected.
           </div>
 
           <div class="filter-bar" id="menuFilters" role="tablist" aria-label="Menu Categories">
-            <button class="filter-btn active" data-category="All">All Dishes</button>
-            <button class="filter-btn" data-category="Ethiopian Traditional Food">Traditional Food</button>
-            <button class="filter-btn" data-category="Breakfast">Breakfast</button>
-            <button class="filter-btn" data-category="Lunch">Lunch</button>
-            <button class="filter-btn" data-category="Dinner">Dinner</button>
-            <button class="filter-btn" data-category="Drinks">Drinks</button>
-            <button class="filter-btn" data-category="Coffee and Desserts">Coffee &amp; Desserts</button>
+            <button type="button" class="filter-btn active" data-category="All">All Dishes</button>
+            <button type="button" class="filter-btn" data-category="Ethiopian Traditional Food">Traditional Food</button>
+            <button type="button" class="filter-btn" data-category="Breakfast">Breakfast</button>
+            <button type="button" class="filter-btn" data-category="Lunch">Lunch</button>
+            <button type="button" class="filter-btn" data-category="Dinner">Dinner</button>
+            <button type="button" class="filter-btn" data-category="Drinks">Drinks</button>
+            <button type="button" class="filter-btn" data-category="Coffee and Desserts">Coffee &amp; Desserts</button>
           </div>
 
           <div class="dish-grid" id="fullMenuGrid"></div>
@@ -1700,7 +1700,7 @@
               <h4>Demo Reservation Inquiry Received</h4>
               <p id="reservationSummaryText"></p>
               <p style="margin-top:0.65rem;font-size:0.86rem;">
-                <em>Reminder: This is a frontend demonstration only. No real booking has been saved to a restaurant server or database.</em>
+                <em>Reminder: This is a frontend demonstration only. No real booking has been sent or saved to a restaurant server or database.</em>
               </p>
             </div>
           </div>
@@ -1745,8 +1745,8 @@
           <div>
             <div class="form-card" style="margin-bottom:1.75rem;">
               <h3 style="margin-bottom:1rem;">Demo Contact Information</h3>
-              <p style="margin-bottom:0.6rem;"><strong>Address:</strong> [Placeholder Street Name, Addis Ababa — Demo Only]</p>
-              <p style="margin-bottom:0.6rem;"><strong>Phone:</strong> [+251 00 000 0000 — Placeholder]</p>
+              <p style="margin-bottom:0.6rem;"><strong>Address:</strong> [Placeholder Street Name, Demo City — Demo Only]</p>
+              <p style="margin-bottom:0.6rem;"><strong>Phone:</strong> [Configure Real Phone Number Before Launch]</p>
               <p style="margin-bottom:1.25rem;"><strong>Email:</strong> [hello@habeshatable.example — Demo]</p>
 
               <h4 style="margin-bottom:0.5rem;color:var(--gold-dark);">Opening Hours (Sample)</h4>
@@ -1757,13 +1757,12 @@
               </ul>
 
               <a
-                href="https://wa.me/251000000000?text=Hello%20Habesha%20Table%20(Demo%20Inquiry)"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#contact"
+                id="contactWhatsappLink"
                 class="btn btn-whatsapp"
                 style="margin-top:1.5rem;"
               >
-                Message Demo WhatsApp (Placeholder)
+                Message Demo WhatsApp (Configure Number)
               </a>
             </div>
 
@@ -1802,8 +1801,8 @@
             </form>
 
             <div class="confirmation-box" id="contactConfirmation">
-              <h4>Demo Message Validated</h4>
-              <p>Thank you! In a live deployment, your message would be delivered to the restaurant team.</p>
+              <h4>Demo Message Validated (Not Sent)</h4>
+              <p>Thank you! Your inputs passed validation, but this is a <strong>demo form</strong> — no message has been sent or stored unless a real backend or email service is configured.</p>
             </div>
           </div>
         </div>
@@ -1816,7 +1815,7 @@
   <aside class="cart-drawer" id="cartDrawer" aria-label="Order Cart">
     <div class="cart-header">
       <h3>Your Demo Order</h3>
-      <button class="cart-close" id="closeCartBtn" aria-label="Close Cart">&times;</button>
+      <button type="button" class="cart-close" id="closeCartBtn" aria-label="Close Cart">&times;</button>
     </div>
 
     <div class="cart-body" id="cartItemsContainer"></div>
@@ -1834,11 +1833,11 @@
         <input type="tel" id="orderCustPhone" class="form-control" placeholder="Phone Number *" style="padding:0.6rem 0.85rem;font-size:0.9rem;" />
       </div>
 
-      <button class="btn btn-whatsapp" id="submitWhatsappBtn">
+      <button type="button" class="btn btn-whatsapp" id="submitWhatsappBtn">
         Submit Order Inquiry via WhatsApp
       </button>
       <p class="cart-disclaimer">
-        Demo Only: Actual payment processing and delivery dispatch are not included. This button opens a pre-filled WhatsApp message using a placeholder number.
+        Demo Only: Actual payment processing and delivery dispatch are not included. This button prepares a pre-filled WhatsApp message; configure your real number in the script before launching.
       </p>
     </div>
   </aside>
@@ -1846,7 +1845,7 @@
   <!-- Gallery Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
     <div class="lightbox-inner">
-      <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">&times;</button>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">&times;</button>
       <img id="lightboxImg" src="" alt="" />
       <p id="lightboxCaption"></p>
     </div>
@@ -1856,7 +1855,7 @@
   <div class="toast" id="toast"></div>
 
   <!-- Back to Top Button -->
-  <button class="back-to-top" id="backToTopBtn" aria-label="Back to top">&uarr;</button>
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top">&uarr;</button>
 
   <!-- Footer -->
   <footer>
@@ -1890,7 +1889,7 @@
           <h4>Contact (Placeholder)</h4>
           <ul style="font-size:0.9rem;color:rgba(249,244,236,0.78);">
             <li>📍 Placeholder Address, Demo City</li>
-            <li>📞 +251 00 000 0000 (Demo)</li>
+            <li>📞 Configure Phone Before Launch</li>
             <li>🕒 Daily: 7:30 AM – 10:00 PM</li>
           </ul>
         </div>
@@ -1908,8 +1907,11 @@
     (function () {
       'use strict';
 
-      // Placeholder WhatsApp number (replace with real number before live launch)
-      const DEMO_WHATSAPP_NUMBER = '251000000000';
+      // ===================================================================
+      // CONFIGURATION: Replace with your real WhatsApp Business number
+      // in international format without "+" or spaces (e.g. "2519XXXXXXXX")
+      // ===================================================================
+      const WHATSAPP_NUMBER = '';
 
       // Complete 23-item Ethiopian Menu Dataset (Sample Prices in ETB)
       const MENU_ITEMS = [
@@ -1997,7 +1999,7 @@
                 <span class="dish-price">${formatETB(item.price)}</span>
               </div>
               <p class="dish-desc">${item.desc}</p>
-              <button class="btn btn-dark btn-sm" style="width:100%;" data-add-id="${item.id}">
+              <button type="button" class="btn btn-dark btn-sm" style="width:100%;" data-add-id="${item.id}">
                 + Add to Order
               </button>
             </div>
@@ -2096,10 +2098,10 @@
               <h4>${item.name}</h4>
               <div class="cart-item-price">${formatETB(item.price)} each</div>
               <div class="qty-controls">
-                <button class="qty-btn" data-qty-id="${item.id}" data-delta="-1" aria-label="Decrease quantity">-</button>
+                <button type="button" class="qty-btn" data-qty-id="${item.id}" data-delta="-1" aria-label="Decrease quantity">-</button>
                 <span style="font-weight:600;min-width:20px;text-align:center;">${item.qty}</span>
-                <button class="qty-btn" data-qty-id="${item.id}" data-delta="1" aria-label="Increase quantity">+</button>
-                <button class="remove-item-btn" data-remove-id="${item.id}">Remove</button>
+                <button type="button" class="qty-btn" data-qty-id="${item.id}" data-delta="1" aria-label="Increase quantity">+</button>
+                <button type="button" class="remove-item-btn" data-remove-id="${item.id}">Remove</button>
               </div>
             </div>
             <div style="font-weight:700;font-size:0.9rem;">${formatETB(item.price * item.qty)}</div>
@@ -2130,7 +2132,19 @@
         }
       });
 
-      // WhatsApp Order Submission
+      // Contact page WhatsApp link helper
+      document.getElementById('contactWhatsappLink').addEventListener('click', (e) => {
+        if (!WHATSAPP_NUMBER) {
+          e.preventDefault();
+          showToast('Configure WHATSAPP_NUMBER in index.html to enable live WhatsApp chat.');
+          return;
+        }
+        e.currentTarget.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello Habesha Table! I have an inquiry.')}`;
+        e.currentTarget.target = '_blank';
+        e.currentTarget.rel = 'noopener noreferrer';
+      });
+
+      // WhatsApp Order Submission (FIXED: escaped \n instead of literal newlines)
       document.getElementById('submitWhatsappBtn').addEventListener('click', () => {
         if (cart.length === 0) {
           showToast('Please add at least one dish first.');
@@ -2142,25 +2156,21 @@
           showToast('Please enter your name and phone number.');
           return;
         }
-        const lines = cart.map(i => `• ${i.qty}x ${i.name} (${formatETB(i.price * i.qty)})`).join('
-');
+        const lines = cart.map(i => `• ${i.qty}x ${i.name} (${formatETB(i.price * i.qty)})`).join('\n');
         const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
         const message =
-          `Hello Habesha Table! I would like to place an order inquiry (DEMO):
-
-` +
-          `${lines}
-
-` +
-          `Total: ${formatETB(total)}
-` +
-          `Name: ${name}
-` +
-          `Phone: ${phone}
-
-` +
+          `Hello Habesha Table! I would like to place an order inquiry (DEMO):\n\n` +
+          `${lines}\n\n` +
+          `Total: ${formatETB(total)}\n` +
+          `Name: ${name}\n` +
+          `Phone: ${phone}\n\n` +
           `(Sent from Habesha Table Demo Website — no real payment connected.)`;
-        const waUrl = `https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+        if (!WHATSAPP_NUMBER) {
+          showToast('Order message ready! Set WHATSAPP_NUMBER in index.html to open WhatsApp.');
+          return;
+        }
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
         window.open(waUrl, '_blank', 'noopener,noreferrer');
         showToast('Opening WhatsApp order inquiry...');
       });
@@ -2185,6 +2195,17 @@
       window.addEventListener('hashchange', () => {
         const route = window.location.hash.replace('#', '') || 'home';
         navigateTo(route);
+      });
+
+      // Handle clicks on route links even if hash already matches
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[data-route]');
+        if (!link) return;
+        const route = link.dataset.route;
+        if (window.location.hash === `#${route}`) {
+          e.preventDefault();
+          navigateTo(route);
+        }
       });
 
       const initialRoute = window.location.hash.replace('#', '') || 'home';
@@ -2259,7 +2280,7 @@
         if (!valid) return;
         document.getElementById('contactConfirmation').classList.add('show');
         e.target.reset();
-        showToast('Demo message validated.');
+        showToast('Demo message validated (not sent).');
       });
 
       // Lightbox
@@ -2281,6 +2302,15 @@
       document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
       lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) lightbox.classList.remove('open');
+      });
+
+      // Close drawers/modals on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCart();
+          closeMobileMenu();
+          lightbox.classList.remove('open');
+        }
       });
 
       // Back to top button
